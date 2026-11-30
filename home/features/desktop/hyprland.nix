@@ -240,6 +240,11 @@ in {
               match.class = "^(org.gnome.FileRoller)$";
               float = true;
             }
+            {
+              name = "no-libreoffice-fullscreen";
+              match.class = "^(libreoffice.*)$";
+              suppress_event = fullscreen maximize;
+            }
           ];
         };
     };
