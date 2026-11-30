@@ -24,5 +24,20 @@
         default = [ "kitty.desktop" ];
       };
     };
+    configFile."kdeglobals".text = ''
+      [General]
+      TerminalApplication=kitty
+      TerminalService=kitty.desktop
+
+      [KDE]
+      ShowDeleteCommand=false
+
+      [KShortcutsDialog Settings]
+      Dialog Size=600,480
+
+      [PreviewSettings]
+      EnableRemoteFolderThumbnail=false
+      MaximumRemoteSize=0
+    '';
   };
 }

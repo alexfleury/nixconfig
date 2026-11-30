@@ -243,7 +243,7 @@ in {
             {
               name = "no-libreoffice-fullscreen";
               match.class = "^(libreoffice.*)$";
-              suppress_event = fullscreen maximize;
+              suppress_event = "fullscreen maximize";
             }
           ];
         };
