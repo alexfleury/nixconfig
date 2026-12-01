@@ -8,7 +8,7 @@
       "consoleblank=60"
       "systemd.restore_state=1"
     ];
-    # sg is for the usv CD drive.
+    # sg is for the usb CD drive.
     kernelModules = [ "sg" ];
     kernelPackages = pkgs.linuxPackages_latest;
     loader.efi.canTouchEfiVariables = true;
