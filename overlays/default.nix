@@ -6,16 +6,6 @@
   # https://nixos.wiki/wiki/Overlays
   modifications = final: prev: {
 
-    ankama-launcher = prev.ankama-launcher.overrideAttrs (old: rec {
-      src = prev.requireFile {
-        name = "Ankama_Launcher-Setup-x86_64.AppImage";
-        url = "https://www.dofus.com/fr/mmorpg/telecharger";
-        sha256 = "ZnJXodXjO1MFnvcfJh0Dczupf4OK9JIqpPuq2ALfdMI=";
-      };
-
-      version = "3.15.20";
-    });
-
     #video2x = prev.video2x.override { ffmpeg = prev.ffmpeg-full; };
 
     # https://github.com/ValveSoftware/gamescope/issues/1622
