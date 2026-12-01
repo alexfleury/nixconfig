@@ -10,7 +10,7 @@ in {
   options.extraServices.gaming.enable = mkEnableOption "enable gaming system extra services";
 
   config = mkIf cfg.enable {
-    # Enable steam and gamescope.
+
     programs.steam = {
       enable = true;
       remotePlay.openFirewall = true;
@@ -26,6 +26,11 @@ in {
       enable = true;
       # https://github.com/NixOS/nixpkgs/issues/351516#issuecomment-2525575711
       capSysNice = false;
+    };
+
+    programs.appimage = {
+      enable = true;
+      binfmt = true;
     };
 
     services.ananicy = {
