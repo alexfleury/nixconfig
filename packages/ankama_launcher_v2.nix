@@ -64,21 +64,14 @@ stdenv.mkDerivation {
   dontStrip = true;
   dontDebug = true;
 
-  extraInstallCommands = ''
-    install -m 444 -D ${appimageContents}/ankama-launcher-2.desktop $out/share/applications/ankama-launcher.desktop
-    sed -i "s|^Exec=.*|Exec=${pname} %U|" $out/share/applications/ankama-launcher.desktop
-    install -m 444 -D ${appimageContents}/ankama-launcher-2.png $out/share/icons/hicolor/256x256/apps/ankama-launcher-2.png
-    sed -i "s|^url: .*|url: http://127.0.0.1:9|" ${appimageContents}/resources/app-update.yml
-  '';
-
   installPhase = ''
     runHook preInstall
-    dpkg-deb -x "$src" "$out"
-    mv "$out/opt/Ankama Launcher 2" "$out/opt/${pname}"
+    dpkg-deb -x $src $out
     mkdir -p "$out/bin"
 
-    ln -s "$out/opt/${pname}/ankama-launcher-2" \
-      "$out/bin/${pname}"
+    mv "$out/opt/Ankama Launcher 2" $out/opt/${pname}
+
+    ln -s $out/opt/${pname}/ankama-launcher-2 $out/bin/${pname}
 
     sed -i "s|^Exec=.*|Exec=${pname} %U|" "$out/usr/share/applications/ankama-launcher-2.desktop"
     sed -i "s|^url: .*|url: http://127.0.0.1:9|" "$out/opt/${pname}/resources/app-update.yml"
