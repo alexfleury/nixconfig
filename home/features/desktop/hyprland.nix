@@ -142,7 +142,7 @@ in {
                   (bind "${mod} + SHIFT + code:${toString k}" (dsp.window.move { workspace = "${toString x}"; }) { })
                 ]
               )
-            7)
+            10)
           )
           ++ lib.optionals config.features.desktop.wayle.enable (
             let
