@@ -232,6 +232,23 @@
         "type": "github"
       }
     },
+    "nixpkgs-proton-pr": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796569176,
+        "narHash": "sha256-xMd9q7WkluBthC0La1+3l5UJYBzYrMDO7Oi/M8azSnM=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "a3da1bd9848995c3f956884b5194888bf101f9f5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "pull/589141/head",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nur": {
       "inputs": {
         "flake-parts": [
@@ -264,6 +281,7 @@
         "home-manager": "home-manager",
         "import-tree": "import-tree",
         "nixpkgs": "nixpkgs",
+        "nixpkgs-proton-pr": "nixpkgs-proton-pr",
         "stylix": "stylix"
       }
     },

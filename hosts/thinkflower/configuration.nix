@@ -138,6 +138,12 @@
   # https://discourse.nixos.org/t/nixos-install-with-custom-flake-results-in-boot-being-world-accessible/34555/17
   fileSystems."/boot".options = [ "umask=0077" "defaults" ];
 
+  programs.proton-vpn = {
+    gui.enable = true;
+    splitTunneling.enable = true;
+    protonProtocols.enable = true;
+  };
+
   extraServices = {
     dolphin.enable = true;
     gaming.enable = true;

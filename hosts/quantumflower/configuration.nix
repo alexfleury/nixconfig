@@ -66,6 +66,9 @@
     alsa.support32Bit = true;
   };
 
+  # Persistent volume on usb speaker.
+  hardware.alsa.enablePersistence = true;
+
   environment = {
     shells = [ pkgs.bash ];
     sessionVariables = {
@@ -135,6 +138,12 @@
     "--hdr-enabled"
     "-f"
   ];
+
+  programs.proton-vpn = {
+    gui.enable = true;
+    splitTunneling.enable = true;
+    protonProtocols.enable = true;
+  };
 
   extraServices = {
     dolphin.enable = true;

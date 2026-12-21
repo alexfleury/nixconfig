@@ -46,8 +46,6 @@ in {
     nomacs                      # Image viewer.
     kdePackages.okular          # KDE pdf viewer.
     pavucontrol                 # Manage sound through a panel.
-    publii
-    proton-vpn                  # Proton VPN.
     quickshell                  # Plugin tools.
     spotify                     # Streaming music.
     vlc                         # Reading videos.

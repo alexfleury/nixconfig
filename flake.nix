@@ -26,6 +26,11 @@
 
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
+    nixpkgs-proton-pr = {
+      url = "github:NixOS/nixpkgs/pull/589141/head";
+      flake = false;
+    };
+
     stylix = {
       url = "github:danth/stylix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -38,6 +43,7 @@
     disko,
     home-manager,
     nixpkgs,
+    nixpkgs-proton-pr,
     stylix,
     ...
   } @ inputs: let
@@ -63,6 +69,12 @@
           home-manager.nixosModules.home-manager
           stylix.nixosModules.stylix
           agenix.nixosModules.default
+          {
+            imports = [
+              (builtins.toPath
+                "${nixpkgs-proton-pr}/nixos/modules/programs/proton-vpn.nix")
+            ];
+          }
         ];
       };
       thinkflower = nixpkgs.lib.nixosSystem {
