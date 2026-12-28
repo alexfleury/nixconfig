@@ -23,6 +23,10 @@
     #  NIX_CFLAGS_COMPILE = ["-fno-fast-math"];
     #});
 
+    proton-vpn = prev.proton-vpn.overrideAttrs (oldAttrs: {
+      dontCheckPythonMetadata = true;
+    });
+
     waybar = prev.waybar.overrideAttrs (old: rec {
       version = "0.15.0-unstable";
       doInstallCheck = false;

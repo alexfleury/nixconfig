@@ -86,6 +86,12 @@
           stylix.nixosModules.stylix
           agenix.nixosModules.default
           disko.nixosModules.disko
+          {
+            imports = [
+              (builtins.toPath
+                "${nixpkgs-proton-pr}/nixos/modules/programs/proton-vpn.nix")
+            ];
+          }
         ];
       };
       tvflower = nixpkgs.lib.nixosSystem {
